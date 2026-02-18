@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ramazon 2026 - To'liq Taqvim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --bg-color: #1a202c;
+            --card-bg: rgba(45, 55, 72, 0.8);
+            --accent-green: #48bb78;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse-alert { 0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); } }
+
+        body {
+            margin: 0; font-family: 'Montserrat', sans-serif;
+            background: var(--bg-color) url('https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=2000&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover; color: #e2e8f0;
+        }
+
+        .overlay { background: linear-gradient(180deg, rgba(26, 32, 44, 0.95) 0%, rgba(26, 32, 44, 0.9) 100%); min-height: 100vh; padding: 15px; box-sizing: border-box; }
+
+        header { text-align: center; margin-bottom: 20px; animation: fadeInUp 0.8s ease; }
+        h1 { font-family: 'Amiri', serif; color: var(--gold); font-size: 2.2rem; margin: 0; }
+
+        .container { max-width: 450px; margin: 0 auto; }
+
+        /* TAYMER */
+        .timer-box {
+            background: rgba(0, 0, 0, 0.4); border-radius: 20px; padding: 20px;
+            text-align: center; border: 1px solid var(--gold); margin-bottom: 20px;
+            transition: 0.5s;
+        }
+        .timer-label { font-size: 0.8rem; text-transform: uppercase; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+        .timer-val { font-size: 2.8rem; font-weight: 700; margin: 5px 0; color: #fff; font-family: monospace; }
+        .timer-alert { animation: pulse-alert 1s infinite; border-color: #f56565; }
+
+        /* DUOLAR */
+        .duo-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            padding: 15px; border-radius: 15px; margin-bottom: 12px; border-left: 4px solid var(--gold);
+        }
+        .arabic { font-family: 'Amiri', serif; font-size: 1.4rem; text-align: right; color: #fff; margin: 5px 0; line-height: 1.6; }
+        .trans { font-size: 0.85rem; font-style: italic; color: #cbd5e0; }
+
+        /* TASBEH */
+        .tasbeh-box {
+            background: rgba(197, 160, 89, 0.1); padding: 15px; border-radius: 15px;
+            text-align: center; border: 1px solid rgba(197, 160, 89, 0.3); margin-bottom: 20px;
+        }
+        #t-count { font-size: 3rem; font-weight: 700; color: var(--gold); display: block; }
+        .zikr-btn {
+            background: var(--gold); border: none; padding: 14px 0; width: 100%;
+            border-radius: 12px; font-weight: 700; font-size: 1.2rem; cursor: pointer; color: #1a202c;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .reset-btn { background: none; border: 1px solid #4a5568; color: #a0aec0; padding: 5px 15px; border-radius: 15px; font-size: 0.75rem; margin-top: 10px; cursor: pointer; }
+
+        /* KUNLAR JADVALI */
+        .day-card {
+            background: var(--card-bg); border-radius: 12px; padding: 14px; margin-bottom: 10px;
+            display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+            animation: fadeInUp 0.5s ease both;
+        }
+        .day-card.today { border: 2px solid var(--gold); background: rgba(197, 160, 89, 0.15); }
+        .day-card.fasted { background: rgba(72, 187, 120, 0.2) !important; border-left: 4px solid var(--accent-green); }
+        .day-num { font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+        .day-info b { font-size: 1.05rem; color: #fff; }
+        .day-times { font-size: 0.85rem; color: #cbd5e0; margin-top: 4px; }
+        .check-box { width: 26px; height: 26px; accent-color: var(--gold); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <header>
+        <h1>Ramazon 2026</h1>
+        <div id="live-clock" style="opacity: 0.7;">00:00:00</div>
+    </header>
+
+    <div class="container">
+        <div class="timer-box" id="timer-container">
+            <div class="timer-label" id="timer-label">Keyingi vaqtga</div>
+            <div class="timer-val" id="timer-display">00:00:00</div>
+            <div id="target-info" style="font-size: 0.8rem; opacity: 0.8;">Hisoblanmoqda...</div>
+        </div>
+
+        <div class="duo-card">
+            <span class="timer-label">Saharlik duosi</span>
+            <div class="arabic">نَوَيْتُ أَنْ أَصُومَ صَوْمَ شَهْرِ رَمَضَانَ مِنَ الْفَجْرِ إِلَى الْمَغْرِبِ</div>
+            <div class="trans">Navaytu an asuma sovma shahri ramazona minal fajri ilal mag'ribi, xolisan lillahi ta'ala.</div>
+        </div>
+
+        <div class="duo-card">
+            <span class="timer-label">Iftorlik duosi</span>
+            <div class="arabic">أَللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+            <div class="trans">Allohumma laka sumtu va bika amantu va 'ala rizqika aftartu.</div>
+        </div>
+
+        <div class="tasbeh-box">
+            <span id="t-count">0</span>
+            <button class="zikr-btn" id="zikr-btn" onclick="addZikr()">SUBHANALLOH</button>
+            <button class="reset-btn" onclick="resetZikr()">Qayta boshlash</button>
+        </div>
+
+        <div id="calendar-list"></div>
+    </div>
+</div>
+
+<script>
+    // TO'LIQ 30 KUNLIK MA'LUMOT
+    const ramadanData = [
+        {d:1, s:"19 Fevral", sa:"06:06", i:"18:23"}, {d:2, s:"20 Fevral", sa:"06:05", i:"18:22"},
+        {d:3, s:"21 Fevral", sa:"06:04", i:"18:24"}, {d:4, s:"22 Fevral", sa:"06:02", i:"18:25"},
+        {d:5, s:"23 Fevral", sa:"06:01", i:"18:26"}, {d:6, s:"24 Fevral", sa:"05:59", i:"18:27"},
+        {d:7, s:"25 Fevral", sa:"05:58", i:"18:28"}, {d:8, s:"26 Fevral", sa:"05:57", i:"18:30"},
+        {d:9, s:"27 Fevral", sa:"05:55", i:"18:31"}, {d:10, s:"28 Fevral", sa:"05:55", i:"18:32"},
+        {d:11, s:"1 Mart", sa:"05:53", i:"18:33"}, {d:12, s:"2 Mart", sa:"05:52", i:"18:34"},
+        {d:13, s:"3 Mart", sa:"05:50", i:"18:35"}, {d:14, s:"4 Mart", sa:"05:48", i:"18:37"},
+        {d:15, s:"5 Mart", sa:"05:47", i:"18:38"}, {d:16, s:"6 Mart", sa:"05:45", i:"18:39"},
+        {d:17, s:"7 Mart", sa:"05:44", i:"18:40"}, {d:18, s:"8 Mart", sa:"05:42", i:"18:41"},
+        {d:19, s:"9 Mart", sa:"05:40", i:"18:42"}, {d:20, s:"10 Mart", sa:"05:40", i:"18:41"},
+        {d:21, s:"11 Mart", sa:"05:38", i:"18:43"}, {d:22, s:"12 Mart", sa:"05:36", i:"18:44"},
+        {d:23, s:"13 Mart", sa:"05:35", i:"18:45"}, {d:24, s:"14 Mart", sa:"05:33", i:"18:46"},
+        {d:25, s:"15 Mart", sa:"05:31", i:"18:47"}, {d:26, s:"16 Mart", sa:"05:29", i:"18:48"},
+        {d:27, s:"17 Mart", sa:"05:28", i:"18:49"}, {d:28, s:"18 Mart", sa:"05:26", i:"18:50"},
+        {d:29, s:"19 Mart", sa:"05:24", i:"18:51"}, {d:30, s:"20 Mart", sa:"05:23", i:"18:53"}
+    ];
+
+    // TAYMER MANTIQI
+    function runTimer() {
+        const now = new Date();
+        document.getElementById('live-clock').innerText = now.toLocaleTimeString('uz-UZ');
+
+        const currentDay = now.getDate();
+        const currentMonth = now.getMonth(); // 1-Feb, 2-Mar
+
+        let todayData = ramadanData.find(item => {
+            const dayNum = parseInt(item.s.split(" ")[0]);
+            const monthName = item.s.split(" ")[1];
+            return (dayNum === currentDay && ((monthName === "Fevral" && currentMonth === 1) || (monthName === "Mart" && currentMonth === 2)));
+        });
+
+        if (!todayData) todayData = ramadanData[0];
+
+        const [sH, sM] = todayData.sa.split(":").map(Number);
+        const [iH, iM] = todayData.i.split(":").map(Number);
+
+        const saharTime = new Date(); saharTime.setHours(sH, sM, 0);
+        const iftorTime = new Date(); iftorTime.setHours(iH, iM, 0);
+
+        let target, labelText, infoText;
+
+        if (now < saharTime) {
+            target = saharTime;
+            labelText = "Saharlikka qoldi";
+            infoText = "Og'iz yopish vaqti: " + todayData.sa;
+        } else if (now < iftorTime) {
+            target = iftorTime;
+            labelText = "Iftorlikka qoldi";
+            infoText = "Og'iz ochish vaqti: " + todayData.i;
+        } else {
+            // Keyingi kun saharligini olish
+            target = new Date(); target.setDate(now.getDate() + 1);
+            target.setHours(sH, sM, 0);
+            labelText = "Saharlikka qoldi";
+            infoText = "Ertangi og'iz yopish vaqti";
+        }
+
+        const diff = target - now;
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById('timer-display').innerText =
+            `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        document.getElementById('timer-label').innerText = labelText;
+        document.getElementById('target-info').innerText = infoText;
+
+        if (diff < 60000 && diff > 0) {
+            document.getElementById('timer-container').classList.add('timer-alert');
+            if (s % 10 === 0 && navigator.vibrate) navigator.vibrate(200);
+        } else {
+            document.getElementById('timer-container').classList.remove('timer-alert');
+        }
+    }
+    setInterval(runTimer, 1000);
+
+    // TASBEH
+    let count = parseInt(localStorage.getItem('tasbeh_final')) || 0;
+    const countEl = document.getElementById('t-count');
+    const zBtn = document.getElementById('zikr-btn');
+    countEl.innerText = count;
+
+    function addZikr() {
+        count++;
+        countEl.innerText = count;
+        localStorage.setItem('tasbeh_final', count);
+        if (count % 99 < 33) zBtn.innerText = "SUBHANALLOH";
+        else if (count % 99 < 66) zBtn.innerText = "ALHAMDULILLAH";
+        else zBtn.innerText = "ALLOHU AKBAR";
+        if (navigator.vibrate) navigator.vibrate(35);
+    }
+    function resetZikr() { if(confirm("Nollashga rozimisiz?")) { count=0; countEl.innerText=0; localStorage.setItem('tasbeh_final', 0); zBtn.innerText="SUBHANALLOH";} }
+
+    // JADVALNI GENERATSIYA QILISH (HAMMA KUNLAR)
+    const listWrap = document.getElementById('calendar-list');
+    const savedStates = JSON.parse(localStorage.getItem('fast_saved')) || {};
+    const now = new Date();
+    const currentDay = now.getDate();
+    const currentMonth = now.getMonth();
+
+    ramadanData.forEach((item, index) => {
+        const card = document.createElement('div');
+        const dayNum = parseInt(item.s.split(" ")[0]);
+        const monthName = item.s.split(" ")[1];
+
+        card.className = 'day-card';
+        card.style.animationDelay = (0.1 + index * 0.03) + "s";
+
+        if (savedStates[item.s]) card.classList.add('fasted');
+
+        // Bugungi kunni belgilash
+        if (dayNum === currentDay && ((monthName === "Fevral" && currentMonth === 1) || (monthName === "Mart" && currentMonth === 2))) {
+            card.classList.add('today');
+        }
+
+        card.innerHTML = `
+            <div class="day-num">${item.d}</div>
+            <div class="day-info">
+                <b>${item.s} 2026</b>
+                <div class="day-times">Saharlik: <b>${item.sa}</b> | Iftorlik: <b>${item.i}</b></div>
+            </div>
+            <input type="checkbox" class="check-box" ${savedStates[item.s]?'checked':''} onchange="toggleDay('${item.s}', this)">
+        `;
+        listWrap.appendChild(card);
+    });
+
+    function toggleDay(sana, el) {
+        savedStates[sana] = el.checked;
+        localStorage.setItem('fast_saved', JSON.stringify(savedStates));
+        el.parentElement.classList.toggle('fasted', el.checked);
+    }
+</script>
+
+</body>
+</html>
